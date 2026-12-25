@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@theme {
+  --color-indigo-slate: #0F172A;
+  --color-indigo-slate-soft: #1E293B;
+  --color-crisp-ink: #1E293B;
+  --color-royal-terracotta: #C25934;
+  --color-royal-terracotta-deep: #9E4222;
+  --color-ochre-gold: #D97706;
+  --color-ochre-gold-soft: #F59E0B;
+  --color-heritage-ivory: #FAF7F2;
+  --color-heritage-sand: #F3ECE1;
+  --color-warm-sand: #F3ECE1;
+  --color-emerald-trust: #059669;
+  --color-emerald-trust-soft: #10B981;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+}
+
+@keyframes heritageMeshShift {
+  0% {
+    background-position: 0% 40%, 100% 10%, 50% 100%, 0% 0%;
+  }
+  50% {
+    background-position: 90% 55%, 15% 75%, 35% 15%, 0% 0%;
+  }
+  100% {
+    background-position: 0% 40%, 100% 10%, 50% 100%, 0% 0%;
+  }
+}
+
+@keyframes gentlePulseRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.95);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.95);
+    opacity: 0;
+  }
+}
+
+@keyframes waveBar {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes orbDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -16px, 0) scale(1.06);
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-crisp-ink);
+    background-color: var(--color-heritage-ivory);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Multi-stop animated heritage gradient meshes */
+.heritage-mesh {
+  background-color: var(--color-heritage-ivory);
+  background-image:
+    radial-gradient(ellipse 68% 58% at 10% 8%, rgba(194, 89, 52, 0.16), transparent 64%),
+    radial-gradient(ellipse 58% 52% at 90% 12%, rgba(217, 119, 6, 0.15), transparent 62%),
+    radial-gradient(ellipse 62% 54% at 62% 94%, rgba(5, 150, 105, 0.09), transparent 66%),
+    linear-gradient(180deg, #FAF7F2 0%, #F3ECE1 52%, #FAF7F2 100%);
+  background-size: 145% 145%, 140% 140%, 155% 155%, 100% 100%;
+  animation: heritageMeshShift 24s ease-in-out infinite;
+}
+
+.heritage-mesh-dark {
+  background-color: var(--color-indigo-slate);
+  background-image:
+    radial-gradient(ellipse 72% 82% at 12% 14%, rgba(194, 89, 52, 0.36), transparent 64%),
+    radial-gradient(ellipse 62% 72% at 88% 82%, rgba(217, 119, 6, 0.25), transparent 62%),
+    radial-gradient(ellipse 50% 45% at 52% 0%, rgba(30, 41, 59, 0.8), transparent 68%),
+    linear-gradient(135deg, #0F172A 0%, #162033 56%, #0F172A 100%);
+}
+
+.obsidian-mesh {
+  background-color: #070B14;
+  background-image:
+    radial-gradient(ellipse 55% 45% at 18% 15%, rgba(217, 119, 6, 0.18), transparent 62%),
+    radial-gradient(ellipse 50% 50% at 84% 82%, rgba(194, 89, 52, 0.16), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(30, 41, 59, 0.7), transparent 70%),
+    linear-gradient(180deg, #070B14 0%, #0F172A 60%, #090D16 100%);
+}
+
+/* Subtle woven-loom micro-grid pattern */
+.bg-loom-pattern,
+.loom-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 1px 1px, rgba(194, 89, 52, 0.06) 0.75px, transparent 0);
+  background-size: 40px 40px, 40px 40px, 20px 20px;
+}
+
+.bg-loom-pattern-dark {
+  background-image:
+    linear-gradient(to right, rgba(250, 247, 242, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 247, 242, 0.045) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+/* Glassmorphic cards with specular borders */
+.glass-heritage,
+.glass-card {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(15, 23, 42, 0.085);
+  box-shadow:
+    0 18px 40px -24px rgba(15, 23, 42, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.glass-dark,
+.glass-card-dark {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(250, 247, 242, 0.14);
+  box-shadow:
+    0 24px 50px -24px rgba(2, 6, 23, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.08) inset;
+}
+
+/* Editorial gradient text */
+.text-gradient-heritage {
+  background-image: linear-gradient(120deg, #9E4222 0%, #C25934 45%, #D97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-heritage-light {
+  background-image: linear-gradient(120deg, #FDE68A 0%, #F59E0B 48%, #FB923C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Terracotta-ochre signature hairline */
+.heritage-hairline {
+  background-image: linear-gradient(90deg, transparent 0%, #C25934 25%, #D97706 75%, transparent 100%);
+}
+
+/* Animated voice waveform bars */
+.voice-wave-bar {
+  transform-origin: center bottom;
+  animation: waveBar 1.15s ease-in-out infinite;
+  will-change: transform;
+}
+
+.orb-drift {
+  animation: orbDrift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.status-pulse-ring {
+  position: relative;
+}
+
+.status-pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: currentColor;
+  animation: gentlePulseRing 2.1s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .heritage-mesh,
+  .status-pulse-ring::after,
+  .voice-wave-bar,
+  .orb-drift {
+    animation: none !important;
+  }
+}
